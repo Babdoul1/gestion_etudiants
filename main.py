@@ -2,9 +2,10 @@
 # PARTIE 2 : MENU INTERACTIF
 # PARTIE 3 : DICTIONNAIRE POUR STOCKER L'ÉTUDIANT
 # PARTIE 4 : TUPLE DES FILIÈRES
+# PARTIE 5 : LISTE DES ÉTUDIANTS
 
-# L'étudiant enregistré (un dictionnaire), ou None tant qu'aucun n'est saisi
-etudiant = None
+# Liste qui contient tous les étudiants enregistrés
+etudiants = []
 
 # Les filières proposées par l'école (tuple : on ne peut plus le modifier)
 FILIERES = ("GELO", "SRT", "DevWeb")
@@ -64,6 +65,39 @@ def afficher_un_etudiant(etudiant):
     print("Filière   :", etudiant["filiere"])
 
 
+def ajouter_etudiant():
+    """Saisit un étudiant, vérifie le matricule puis l'ajoute à la liste."""
+    etudiant = saisir_etudiant()
+
+    if etudiant is None:
+        return
+
+    # Vérifie que le matricule n'existe pas déjà
+    for existant in etudiants:
+        if existant["matricule"] == etudiant["matricule"]:
+            print("Erreur : ce matricule existe déjà.")
+            return
+
+    etudiants.append(etudiant)
+    print("\nÉtudiant enregistré avec succès !")
+    afficher_un_etudiant(etudiant)
+
+
+def afficher_etudiants():
+    """Affiche la liste complète des étudiants et le nombre total."""
+    print("\n--- LISTE DES ÉTUDIANTS ---")
+
+    if len(etudiants) == 0:
+        print("Aucun étudiant enregistré.")
+        return
+
+    for indice, etudiant in enumerate(etudiants):
+        print(f"\n--- Étudiant n°{indice} ---")
+        afficher_un_etudiant(etudiant)
+
+    print("\nNombre total d'étudiants :", len(etudiants))
+
+
 def afficher_menu():
     """Affiche le menu interactif provisoire."""
     print("\n================================")
@@ -81,24 +115,15 @@ def afficher_menu():
 
 def lancer_menu():
     """Affiche le menu et exécute le choix de l'utilisateur."""
-    global etudiant
-
     while True:
         afficher_menu()
         choix = input("Votre choix : ").strip()
 
         if choix == "1":
-            nouvel_etudiant = saisir_etudiant()
-            if nouvel_etudiant is not None:
-                etudiant = nouvel_etudiant
-                print("\nÉtudiant enregistré avec succès !")
-                afficher_un_etudiant(etudiant)
+            ajouter_etudiant()
 
         elif choix == "2":
-            if etudiant is None:
-                print("Aucun étudiant enregistré.")
-            else:
-                afficher_un_etudiant(etudiant)
+            afficher_etudiants()
 
         elif choix == "3":
             print("Rechercher un étudiant (à venir)")
