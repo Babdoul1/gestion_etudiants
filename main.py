@@ -1,45 +1,56 @@
-# PARTIE 1 : SAISIE DES INFORMATIONS D'UN ETUDIANT
+# PARTIE 1 : SAISIE DES INFORMATIONS D'UN ÉTUDIANT
+# PARTIE 2 : MENU INTERACTIF
+# PARTIE 3 : DICTIONNAIRE POUR STOCKER L'ÉTUDIANT
 
-# Liste pour conserver les matricules déjà utilisés
-matricules = []
+# L'étudiant enregistré (un dictionnaire), ou None tant qu'aucun n'est saisi
+etudiant = None
 
-# Saisie des informations
-matricule = input("Entrer le matricule : ")
-nom = input("Entrer le nom : ")
-prenom = input("Entrer le prenom : ")
-age = int(input("Entrer l'age : "))
-filiere = input("Entrer la filiere : ")
 
-# Vérification des informations
-if age >= 16 and matricule not in matricules:
+def saisir_etudiant():
+    """Demande les informations de l'étudiant et les retourne dans un dictionnaire."""
+    print("\n--- AJOUT D'UN ÉTUDIANT ---")
 
-    # Enregistrement des informations
+    # Saisie des informations
+    matricule = input("Matricule : ").strip()
+    nom = input("Nom : ").strip()
+    prenom = input("Prénom : ").strip()
+
+    try:
+        age = int(input("Âge : "))
+    except ValueError:
+        print("Erreur : l'âge doit être un nombre entier.")
+        return None
+
+    filiere = input("Filière : ").strip()
+
+    # Vérification des informations
+    if age < 16:
+        print("Erreur : l'étudiant doit avoir au moins 16 ans.")
+        return None
+
+    # Enregistrement des informations dans un dictionnaire
     etudiant = {
         "matricule": matricule,
         "nom": nom,
         "prenom": prenom,
         "age": age,
-        "filiere": filiere
+        "filiere": filiere,
     }
+    return etudiant
 
-    matricules.append(matricule)
 
-    print("\nEtudiant enregistre avec succes !")
-
-    # Affichage du résumé
-    print("\n--- INFORMATIONS DE L'ETUDIANT ---")
+def afficher_un_etudiant(etudiant):
+    """Affiche le résumé des informations d'un étudiant."""
+    print("\n--- INFORMATIONS DE L'ÉTUDIANT ---")
     print("Matricule :", etudiant["matricule"])
-    print("Nom :", etudiant["nom"])
-    print("Prenom :", etudiant["prenom"])
-    print("Age :", etudiant["age"])
-    print("Filiere :", etudiant["filiere"])
+    print("Nom       :", etudiant["nom"])
+    print("Prénom    :", etudiant["prenom"])
+    print("Âge       :", etudiant["age"], "ans")
+    print("Filière   :", etudiant["filiere"])
 
-else:
-    print("Erreur : age insuffisant ou matricule deja utilise.")
-    
-    # PARTIE 2 : MENU INTERACTIF
 
-while True:
+def afficher_menu():
+    """Affiche le menu interactif provisoire."""
     print("\n================================")
     print("       GESTION DES ETUDIANTS")
     print("================================")
@@ -52,29 +63,47 @@ while True:
     print("7. Quitter")
     print("================================")
 
-    choix = input("Votre choix : ")
 
-    if choix == "1":
-        print("Ajouter un étudiant")
+def lancer_menu():
+    """Affiche le menu et exécute le choix de l'utilisateur."""
+    global etudiant
 
-    elif choix == "2":
-        print("Afficher les étudiants")
+    while True:
+        afficher_menu()
+        choix = input("Votre choix : ").strip()
 
-    elif choix == "3":
-        print("Rechercher un étudiant")
+        if choix == "1":
+            nouvel_etudiant = saisir_etudiant()
+            if nouvel_etudiant is not None:
+                etudiant = nouvel_etudiant
+                print("\nÉtudiant enregistré avec succès !")
+                afficher_un_etudiant(etudiant)
 
-    elif choix == "4":
-        print("Enregistrer les notes")
+        elif choix == "2":
+            if etudiant is None:
+                print("Aucun étudiant enregistré.")
+            else:
+                afficher_un_etudiant(etudiant)
 
-    elif choix == "5":
-        print("Afficher le bulletin")
+        elif choix == "3":
+            print("Rechercher un étudiant (à venir)")
 
-    elif choix == "6":
-        print("Afficher les statistiques")
+        elif choix == "4":
+            print("Enregistrer les notes (à venir)")
 
-    elif choix == "7":
-        print("Au revoir !")
-        break
+        elif choix == "5":
+            print("Afficher le bulletin (à venir)")
 
-    else:
-        print("Choix invalide. Réessayez.")
+        elif choix == "6":
+            print("Afficher les statistiques (à venir)")
+
+        elif choix == "7":
+            print("Au revoir !")
+            return
+
+        else:
+            print("Choix invalide. Réessayez.")
+
+
+if __name__ == "__main__":
+    lancer_menu()
