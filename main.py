@@ -1,14 +1,24 @@
 # PARTIE 1 : SAISIE DES INFORMATIONS D'UN ÉTUDIANT
 # PARTIE 2 : MENU INTERACTIF
 # PARTIE 3 : DICTIONNAIRE POUR STOCKER L'ÉTUDIANT
+# PARTIE 4 : TUPLE DES FILIÈRES
 
 # L'étudiant enregistré (un dictionnaire), ou None tant qu'aucun n'est saisi
 etudiant = None
+
+# Les filières proposées par l'école (tuple : on ne peut plus le modifier)
+FILIERES = ("GELO", "SRT", "DevWeb")
+
+
+def afficher_filieres():
+    """Affiche les filières disponibles et leur nombre."""
+    print(f"\nFilières disponibles ({len(FILIERES)}) :", ", ".join(FILIERES))
 
 
 def saisir_etudiant():
     """Demande les informations de l'étudiant et les retourne dans un dictionnaire."""
     print("\n--- AJOUT D'UN ÉTUDIANT ---")
+    afficher_filieres()
 
     # Saisie des informations
     matricule = input("Matricule : ").strip()
@@ -26,6 +36,11 @@ def saisir_etudiant():
     # Vérification des informations
     if age < 16:
         print("Erreur : l'étudiant doit avoir au moins 16 ans.")
+        return None
+
+    if filiere not in FILIERES:
+        print(f"Erreur : la filière '{filiere}' n'existe pas.")
+        afficher_filieres()
         return None
 
     # Enregistrement des informations dans un dictionnaire
