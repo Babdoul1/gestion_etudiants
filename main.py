@@ -2,7 +2,7 @@
 # PARTIE 2 : MENU INTERACTIF
 # PARTIE 3 : DICTIONNAIRE POUR STOCKER L'ÉTUDIANT
 # PARTIE 4 : TUPLE DES FILIÈRES
-# PARTIE 5 : LISTE DES ÉTUDIANTS
+# PARTIE 5 : LISTE DES ÉTUDIANTS (questions 10 et 11)
 
 # Liste qui contient tous les étudiants enregistrés
 etudiants = []
@@ -14,6 +14,14 @@ FILIERES = ("GELO", "SRT", "DevWeb")
 def afficher_filieres():
     """Affiche les filières disponibles et leur nombre."""
     print(f"\nFilières disponibles ({len(FILIERES)}) :", ", ".join(FILIERES))
+
+
+def trouver_etudiant(matricule):
+    """Retourne l'étudiant qui possède ce matricule, ou None s'il n'existe pas."""
+    for etudiant in etudiants:
+        if etudiant["matricule"] == matricule:
+            return etudiant
+    return None
 
 
 def saisir_etudiant():
@@ -73,10 +81,9 @@ def ajouter_etudiant():
         return
 
     # Vérifie que le matricule n'existe pas déjà
-    for existant in etudiants:
-        if existant["matricule"] == etudiant["matricule"]:
-            print("Erreur : ce matricule existe déjà.")
-            return
+    if trouver_etudiant(etudiant["matricule"]) is not None:
+        print("Erreur : ce matricule existe déjà.")
+        return
 
     etudiants.append(etudiant)
     print("\nÉtudiant enregistré avec succès !")
@@ -98,6 +105,77 @@ def afficher_etudiants():
     print("\nNombre total d'étudiants :", len(etudiants))
 
 
+def rechercher_etudiant():
+    """Recherche un étudiant à partir de son matricule."""
+    print("\n--- RECHERCHE D'UN ÉTUDIANT ---")
+
+    if not etudiants:
+        print("Aucun étudiant enregistré.")
+        return
+
+    matricule = input("Entrer le matricule : ").strip()
+    etudiant = trouver_etudiant(matricule)
+
+    if etudiant is None:
+        print("Aucun étudiant ne possède ce matricule.")
+    else:
+        afficher_un_etudiant(etudiant)
+        # Vérifie que l'étudiant appartient bien à la liste
+        if etudiant in etudiants:
+            print("L'étudiant est présent dans la liste.")
+
+
+def afficher_etudiant_par_indice():
+    """Affiche les informations d'un étudiant à partir de son indice dans la liste."""
+    print("\n--- AFFICHER UN ÉTUDIANT PAR SON INDICE ---")
+
+    if not etudiants:
+        print("Aucun étudiant enregistré.")
+        return
+
+    afficher_etudiants()
+
+    try:
+        indice = int(input("\nIndice de l'étudiant : "))
+    except ValueError:
+        print("Erreur : l'indice doit être un nombre entier.")
+        return
+
+    if indice < 0 or indice >= len(etudiants):
+        print("Erreur : indice invalide.")
+        return
+
+    print(f"\n--- Étudiant n°{indice} ---")
+    afficher_un_etudiant(etudiants[indice])
+
+
+def trier_etudiants():
+    """Trie la liste des étudiants selon un critère choisi."""
+    print("\n--- TRIER LES ÉTUDIANTS ---")
+
+    if len(etudiants) < 2:
+        print("Il faut au moins deux étudiants pour effectuer un tri.")
+        return
+
+    print("Critères possibles : nom, prenom, age, filiere")
+    critere = input("Trier par : ").strip().lower()
+
+    if critere == "nom":
+        etudiants.sort(key=lambda etudiant: etudiant["nom"].lower())
+    elif critere == "prenom":
+        etudiants.sort(key=lambda etudiant: etudiant["prenom"].lower())
+    elif critere == "age":
+        etudiants.sort(key=lambda etudiant: etudiant["age"])
+    elif critere == "filiere":
+        etudiants.sort(key=lambda etudiant: etudiant["filiere"])
+    else:
+        print("Critère invalide.")
+        return
+
+    print(f"\nListe triée par {critere} :")
+    afficher_etudiants()
+
+
 def afficher_menu():
     """Affiche le menu interactif provisoire."""
     print("\n================================")
@@ -109,7 +187,9 @@ def afficher_menu():
     print("4. Enregistrer les notes")
     print("5. Afficher le bulletin d'un étudiant")
     print("6. Afficher les statistiques")
-    print("7. Quitter")
+    print("7. Afficher un étudiant par indice")
+    print("8. Trier les étudiants")
+    print("9. Quitter")
     print("================================")
 
 
@@ -126,7 +206,7 @@ def lancer_menu():
             afficher_etudiants()
 
         elif choix == "3":
-            print("Rechercher un étudiant (à venir)")
+            rechercher_etudiant()
 
         elif choix == "4":
             print("Enregistrer les notes (à venir)")
@@ -138,6 +218,12 @@ def lancer_menu():
             print("Afficher les statistiques (à venir)")
 
         elif choix == "7":
+            afficher_etudiant_par_indice()
+
+        elif choix == "8":
+            trier_etudiants()
+
+        elif choix == "9":
             print("Au revoir !")
             return
 
