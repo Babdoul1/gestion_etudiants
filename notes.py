@@ -79,3 +79,4 @@ def generer_bulletin():
         print("Décision : ADMIS")
     else:
         print("Décision : AJOURNE")
+ # Partie 6 et 7 : gestion des notes et bulletins
