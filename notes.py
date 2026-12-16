@@ -6,7 +6,7 @@ moyenne = lambda python, mathematiques, anglais: (
     python + mathematiques + anglais
 ) / 3
 
-
+# Partie 6 : enregistrement des notes
 def saisir_notes():
     print("\n--- ENREGISTRER LES NOTES ---")
 
