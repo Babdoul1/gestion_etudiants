@@ -48,7 +48,7 @@ def calculer_moyenne(notes):
         notes["Anglais"]
     )
 
-
+# Partie 7 : génération du bulletin de notes
 def generer_bulletin():
     print("\n--- BULLETIN DE NOTES ---")
 
