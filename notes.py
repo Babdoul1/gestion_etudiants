@@ -1,3 +1,4 @@
+# Partie 6 et 7 : gestion des notes et bulletins
 from etudiants import rechercher_etudiant
 
 # Calcul de la moyenne de trois matières
@@ -79,4 +80,4 @@ def generer_bulletin():
         print("Décision : ADMIS")
     else:
         print("Décision : AJOURNE")
- # Partie 6 et 7 : gestion des notes et bulletins
+ 
