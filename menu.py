@@ -10,7 +10,8 @@ from notes import (
     saisir_notes,
     generer_bulletin
 )
-
+# Importation des statistiques
+from statistiques import statistiques_classe
 
 def afficher_menu():
 
@@ -45,7 +46,7 @@ def afficher_menu():
             generer_bulletin()
 
         elif choix == "6":
-            print("Les statistiques seront développées dans la partie 6.")
+            statistiques_classe()
 
         elif choix == "7":
             print("Merci d'avoir utilisé notre application !")
